@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube CCS - Reservas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header class="main-header">
+    <!-- Adicione este botão exatamente aqui -->
+    <button class="menu-btn" id="btn-menu">☰</button>
+    <h1 class="logo-title">Clube CCS</h1>
+</header>
+    <!-- Menu Suspenso Lateral/Dropdown -->
+<nav id="menu-suspenso" class="dropdown-menu">
+    <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> Início / Categorias</a></li>
+        <li><a href="lista-espacos.html"><i class="fas fa-list"></i> Lista de Espaços</a></li>
+        <li><a href="detalhes-espaco.html"><i class="fas fa-calendar-alt"></i> Detalhes e Reserva</a></li>
+        <li class="menu-divisor"></li>
+        <li><a href="#" onclick="alert('Minhas Reservas em Breve!')"><i class="fas fa-bookmark"></i> Minhas Reservas</a></li>
+        
+        <li><a href="#" id="btn-sair-sistema" style="color: #ff5a5a;"><i class="fas fa-sign-out-alt"></i> Sair da Conta</a></li>
+    </ul>
+</nav>
+
+    <main class="content-container">
+        
+        <section class="filters-nav">
+            <button class="filter-btn" data-espaco="quiosques">quiosques</button>
+            <button class="filter-btn" data-espaco="mini-salao">mini salão</button>
+            <button class="filter-btn" data-espaco="casarao">casarão</button>
+            <button class="filter-btn" data-espaco="salao-social">salão social</button>
+        </section>
+
+        <section class="gallery-section">
+            <div class="image-container">
+                <img id="carousel-img" src="imagens/quiosque1.jpg" alt="Espaços do Clube">
+                <p id="carousel-text">Nossos Quiosques Churrasqueiras</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

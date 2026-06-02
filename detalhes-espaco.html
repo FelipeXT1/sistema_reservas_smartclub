@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Espaço - Clube CCS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+    
+        <button class="menu-btn" onclick="window.location.href='lista-espacos.html'" aria-label="Voltar para a lista">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="logo-title" id="nome-do-espaco-titulo">ESPAÇO DESEJADO</h1>
+    </header>
+    <!-- Menu Suspenso Lateral/Dropdown -->
+<nav id="menu-suspenso" class="dropdown-menu">
+    <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> Início / Categorias</a></li>
+        <li><a href="lista-espacos.html"><i class="fas fa-list"></i> Lista de Espaços</a></li>
+        <li><a href="detalhes-espaco.html"><i class="fas fa-calendar-alt"></i> Detalhes e Reserva</a></li>
+        <li class="menu-divisor"></li>
+        <li><a href="#" onclick="alert('Minhas Reservas em Breve!')"><i class="fas fa-bookmark"></i> Minhas Reservas</a></li>
+        
+        <li><a href="#" id="btn-sair-sistema" style="color: #ff5a5a;"><i class="fas fa-sign-out-alt"></i> Sair da Conta</a></li>
+    </ul>
+</nav>
+
+    <main class="content-container flex-center">
+        
+        <div class="image-container-detalhes">
+            <img id="foto-espaco" src="imagens/placeholder-detalhes.jpg" alt="Foto do Espaço">
+        </div>
+
+        <p class="descricao-texto" id="descricao-espaco">***BREVE DESCRIÇÃO DO ESPAÇO DESEJADO***</p>
+
+        <div class="action-bar">
+            <button class="btn-reservar-coral">RESERVAR</button>
+        </div>
+
+        <div class="calendar-card-wrapper">
+            <p class="calendar-month-title">Janeiro</p>
+            <div class="mock-calendar">
+                
+                <div class="calendar-grid-header">
+                    <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                </div>
+                
+                <div class="calendar-grid-days">
+                    <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+                    <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+                    <div class="day-blocked">11 <i class="fa-solid fa-circle-xmark icon-x"></i></div><div>12</div>
+                    <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
+                    <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+                    <div class="day-blocked">26 <i class="fa-solid fa-circle-xmark icon-x"></i></div><div>27</div>
+                    <div>28</div><div>29</div><div>30</div><div>31</div>
+                </div>
+                
+            </div>
+        </div>
+        
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nomeFinal = localStorage.getItem('nomeEspacoFinal');
+            if (nomeFinal) {
+                document.getElementById('nome-do-espaco-titulo').innerText = nomeFinal.toUpperCase();
+            }
+        });
+    </script>
+    <script src="./js/detalhes.js"></script>
+
+</body>
+</html>

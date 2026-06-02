@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regras e Pagamento - Clube CCS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <button class="menu-btn" onclick="window.location.href='detalhes-espaco.html'" aria-label="Voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="logo-title" id="titulo-regras">REGRAS DO ESPAÇO</h1>
+    </header>
+
+    <main class="content-container">
+        
+        <div class="data-selecionada-box" id="resumo-reserva" style="background-color: #2b364c; color: white;">
+            Carregando detalhes...
+        </div>
+
+        <section class="regras-container" style="border: 2px solid #333; border-radius: 15px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="margin-bottom: 15px; text-align: center; color: #2b364c;">Regulamento de Uso</h3>
+            <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+                <li>O horário de utilização é das 08h às 22h.</li>
+                <li>É de responsabilidade do sócio recolher o lixo ao final do evento.</li>
+                <li>A som de alta potência é proibido após as 18h para preservar o ambiente.</li>
+                <li>Danificações no patrimônio serão cobradas diretamente na mensalidade do sócio.</li>
+                <li>Cancelamentos só serão aceitos com até 48h de antecedência.</li>
+            </ul>
+        </section>
+
+        <div class="termos-wrapper" style="display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 10px;">
+            <input type="checkbox" id="chk-termos" style="width: 20px; height: 20px; cursor: pointer;">
+            <label for="chk-termos" style="font-size: 15px; font-weight: bold; cursor: pointer;">Li e aceito as regras de uso do espaço</label>
+        </div>
+
+        <div style="width: 100%; display: flex; justify-content: center; margin-top: 15px;">
+            <button id="btn-ir-pagamento" class="btn-entrar-verde" style="align-self: center; margin-right: 0; width: 80%; padding: 15px; font-size: 16px; opacity: 0.5; cursor: not-allowed;" disabled>
+                CONTINUAR PARA O PAGAMENTO
+            </button>
+        </div>
+
+    </main>
+
+    <script src="./js/regras.js"></script>
+</body>
+</html>

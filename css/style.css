@@ -1,0 +1,663 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GLOBAIS E RESET (Efeito Mobile Centralizado)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #333333;
+    align-items: center; /* Centraliza o app na tela do PC */
+}
+
+/* Container de Conteúdo que limita o tamanho como um celular */
+.content-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   2. CABEÇALHOS (PADRÃO E COM CÍRCULOS DO PROTÓTIPO)
+   ========================================================================== */
+.main-header {
+    background-color: #2b364c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 35px 20px 25px 20px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.logo-title {
+    font-size: 32px;
+    font-weight: 400;
+    font-family: 'Georgia', serif;
+    margin-left: 20px;
+}
+
+/* Estilo especial para o topo da listagem baseado no seu protótipo (1) */
+.header-circulos {
+    background-color: #2b364c;
+    background-image: radial-gradient(circle at 20% 20%, rgba(256,256,256,0.15) 0%, rgba(256,256,256,0.15) 30%, transparent 30%),
+                      radial-gradient(circle at 80% 40%, rgba(256,256,256,0.15) 0%, rgba(256,256,256,0.15) 25%, transparent 25%),
+                      radial-gradient(circle at 50% 80%, rgba(256,256,256,0.15) 0%, rgba(256,256,256,0.15) 28%, transparent 28%);
+    background-size: 100px 100px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-circulos h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Caixa cinza que mostra a data selecionada */
+.data-selecionada-box {
+    background-color: #eaeaea;
+    color: #1a1a1a;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   3. TELA 1 - HOME
+   ========================================================================== */
+.filters-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 5px;
+}
+
+.filter-btn {
+    background-color: #2b364c;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.image-container {
+    width: 100%;
+    height: 230px;
+    border: 4px solid #333333;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#carousel-text {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   4. TELA 2 - CORREÇÃO DA LISTA DE QUIOSQUES (TRACEJADA)
+   ========================================================================== */
+.lista-itens-render {
+    list-style-type: none; /* REMOVE AS BOLINHAS PRETAS DA LISTA */
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.item-linha {
+    list-style: none; /* Garante que nenhuma bolinha apareça */
+    font-size: 26px;  /* Letra grande exatamente como no seu protótipo (1) */
+    color: #000000;
+    padding: 20px 0px; 
+    cursor: pointer;
+    text-align: left;
+    /* Linha tracejada escura de ponta a ponta */
+    border-bottom: 2px dashed #000000; 
+    width: 100%;
+    display: block;
+}
+
+.item-linha:active {
+    background-color: #f5f5f5;
+}
+
+/* ==========================================================================
+   5. TELA 3 - DETALHES E CALENDÁRIO
+   ========================================================================== */
+.image-container-detalhes {
+    width: 100%;
+    height: 230px;
+    border: 4px solid #333333;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.image-container-detalhes img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.descricao-texto {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.action-bar {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-reservar-coral {
+    background-color: #ff5a5a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 22px;
+    cursor: pointer;
+}
+
+.calendar-card-wrapper {
+    width: 100%;
+    border: 1px solid #cccccc;
+    padding: 10px;
+}
+
+.calendar-month-title {
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.calendar-grid-header, .calendar-grid-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-grid-header {
+    background-color: #888888;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 5px 0;
+    text-align: center;
+}
+
+.calendar-grid-days div {
+    border: 1px solid #e0e0e0;
+    height: 45px;
+    padding: 3px;
+    font-size: 11px;
+    color: #666666;
+    position: relative;
+}
+
+.day-blocked {
+    background-color: #f7f7f7;
+}
+
+.icon-x {
+    color: #ff3b30;
+    font-size: 22px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+/* ==========================================================================
+   6. MENU SUSPENSO (DROPDOWN)
+   ========================================================================== */
+.dropdown-menu {
+    position: absolute;
+    top: 95px; /* Fica logo abaixo do cabeçalho azul */
+    left: 50%;
+    transform: translateX(-50%); /* Alinha com o centro do app mobile */
+    width: 90%;
+    max-width: 387px; /* Acompanha a largura interna do app */
+    background-color: #2b364c; /* Mesmo azul escuro do clube */
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 9999; /* Garante que vai ficar por cima de fotos e do calendário */
+    display: none; /* Começa escondido */
+    overflow: hidden;
+    animation: deslizarParaBaixo 0.25s ease-out;
+}
+
+/* Animação suave para abrir */
+@keyframes deslizarParaBaixo {
+    from { opacity: 0; transform: translate(-50%, -10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Estilização da lista de links do menu */
+.dropdown-menu ul {
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+}
+
+.dropdown-menu ul li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+/* Efeito ao passar o mouse ou tocar nas opções */
+.dropdown-menu ul li a:active,
+.dropdown-menu ul li a:hover {
+    background-color: #3f4e6b;
+}
+
+/* Ícones dentro do menu */
+.dropdown-menu ul li a i {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Linha divisória interna */
+.menu-divisor {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+    margin: 5px 0;
+}
+
+/* Classe que o JavaScript vai injetar para mostrar o menu */
+.dropdown-menu.aberto {
+    display: block;
+}
+/* ==========================================================================
+   7. TELA DE LOGIN / VALIDAÇÃO DE SÓCIO
+   ========================================================================== */
+.login-screen {
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    text-align: center;
+}
+
+.login-screen h2 {
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 30px;
+    color: #000000;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    width: 100%;
+    justify-content: center;
+}
+
+.input-group label {
+    font-size: 18px;
+    color: #000000;
+    white-space: nowrap;
+}
+
+.input-group input {
+    background-color: #a6a6a6; /* Cor cinza do campo do protótipo */
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    width: 160px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #e0e0e0;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Distância maior para o botão de baixo como no desenho */
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Botão Verde ENTRAR */
+.btn-entrar-verde {
+    background-color: #00c864;
+    color: #000000;
+    border: none;
+    padding: 10px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    align-self: flex-end; /* Alinha à direita do bloco */
+    margin-right: 40px;
+}
+
+/* Botão Coral NÃO SOU SÓCIO */
+.btn-nao-socio-coral {
+    background-color: #ff5a5a;
+    color: #000000;
+    border: none;
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   ESTILIZAÇÃO DOS BOTÕES DE PAGAMENTO (COM ÍCONES)
+   ========================================================================== */
+.btn-pagamento-custom {
+    background-color: #000000; /* Cor coral/vermelha dos botões do clube */
+    color: #ffffff;
+    border: none;
+    border-radius: 15px; /* Bordas arredondadas idênticas ao protótipo */
+    width: 85%;
+    padding: 18px 25px;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-pagamento-custom:active {
+    transform: scale(0.98);
+    background-color: #000000;
+}
+
+/* Espaçamento e tamanho do ícone */
+.icone-pagamento {
+    font-size: 32px;
+    margin-right: 25px; /* Empurra o texto para o lado, mantendo o ícone na esquerda */
+    width: 40px;
+    text-align: center;
+}
+
+/* Garante que o texto ocupe o resto do botão de forma alinhada */
+.btn-pagamento-custom span {
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   CAIXA DE VALOR ESTILIZADA (PROTÓTIPO)
+   ========================================================================== */
+.caixa-valor-total {
+    background-color: #575656; /* O mesmo cinza padrão usado nos inputs do clube */
+    border-radius: 15px;       /* Bordas arredondadas combinando com os botões */
+    width: 85%;                /* Alinhado na mesma largura dos botões acima */
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-top: 15px;
+}
+
+/* Texto "VALOR" menor em cima */
+.label-valor {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* O preço grande embaixo */
+.montante-valor {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   TABELA DE RESUMO DA LOCAÇÃO (ESTILO PIX)
+   ========================================================================== */
+.tabela-resumo-container {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+
+.tabela-linha {
+    display: flex;
+    justify-content: space-between; /* Joga um texto pra esquerda e outro pra direita */
+    padding: 10px 5px;
+    border-bottom: 1px solid #e0e0e0; /* Linha fina divisória */
+    font-size: 15px;
+}
+
+.tabela-linha:last-child {
+    border-bottom: none; /* Remove a linha do último item (Valor) */
+}
+
+.tabela-label {
+    color: #777777;
+    font-weight: 500;
+}
+
+.tabela-valor-dados {
+    color: #2b364c;
+    text-align: right;
+}
+
+/* Caixa de Instruções */
+.instrucoes-pix-box {
+    width: 85%;
+    background-color: #f7f7f7;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #444;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   ESTILOS DA TELA DE CARTÃO
+   ========================================================================== */
+/* ==========================================================================
+   ELEMENTO DE CARTÃO SALVO SELECIONÁVEL
+   ========================================================================== */
+.cartao-item-selecionavel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #f7f7f7;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Deixa o item com borda destacada quando selecionado */
+.cartao-item-selecionavel.ativo {
+    border-color: #2b364c;
+    background-color: #f0f4f8;
+}
+
+.cartao-item-selecionavel .icone-check {
+    font-size: 18px;
+}
+
+/* ==========================================================================
+   ILUSTRAÇÃO DO CARTÃO DE CRÉDITO (MOCKUP TOPO)
+   ========================================================================== */
+.cartao-mockup-visual {
+    background: linear-gradient(135deg, #2b364c 0%, #1a2233 100%);
+    color: #ffffff;
+    width: 85%;
+    height: 170px;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    margin-bottom: 5px;
+}
+
+.cartao-topo-icons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cartao-mockup-visual .icone-chip {
+    font-size: 28px;
+    color: #ffbc42; /* Cor dourada pro chip */
+}
+
+.cartao-mockup-visual .icone-bandeira {
+    font-size: 32px;
+}
+
+.cartao-numero-display {
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 15px 0;
+    font-family: 'Courier New', Courier, monospace; /* Fonte típica de numeração de cartão */
+}
+
+.cartao-rodape-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* ==========================================================================
+   FORMULÁRIO DE CARTÃO REESTILIZADO (MUITO MAIS BONITO)
+   ========================================================================== */
+.form-cartao-container-moderno {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.campo-cartao-moderno {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.label-cartao-moderno {
+    font-size: 11px;
+    font-weight: 700;
+    color: #555555;
+    letter-spacing: 0.8px;
+    padding-left: 4px;
+}
+
+/* Envolve o input e o ícone na mesma caixa cinza */
+.wrapper-input-moderno {
+    display: flex;
+    align-items: center;
+    background-color: #ededed; /* Fundo cinza suave e limpo */
+    border: 1px solid #dddddd;
+    border-radius: 12px;       /* Cantos arredondados premium */
+    padding: 0 15px;
+    transition: all 0.2s ease;
+}
+
+/* Quando o usuário clica para digitar, a caixa destaca sutilmente */
+.wrapper-input-moderno:focus-within {
+    border-color: #2b364c;
+    background-color: #fbfbfb;
+    box-shadow: 0 0 0 3px rgba(43, 54, 76, 0.1);
+}
+
+.icone-input-interno {
+    color: #888888;
+    font-size: 16px;
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+
+.wrapper-input-moderno input {
+    background: none;
+    border: none;
+    outline: none;
+    padding: 14px 0;
+    font-size: 15px;
+    color: #333333;
+    width: 100%;
+    font-weight: 500;
+}
+
+.wrapper-input-moderno input::placeholder {
+    color: #aaaaaa;
+    font-weight: 400;
+}

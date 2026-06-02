@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento Cartão - Clube CCS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <button class="menu-btn" onclick="window.location.href='tela-pagamento.html'" aria-label="Voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="logo-title">CARTÃO</h1>
+    </header>
+
+    <main class="content-container" style="gap: 15px; padding-top: 15px; align-items: center;">
+        
+        <div class="tabela-resumo-container">
+            <div class="tabela-linha">
+                <span class="tabela-label">Espaço</span>
+                <span class="tabela-valor-dados" id="cartao-espaco">-</span>
+            </div>
+            <div class="tabela-linha">
+                <span class="tabela-label">Data</span>
+                <span class="tabela-valor-dados" id="cartao-data">-</span>
+            </div>
+            <div class="tabela-linha">
+                <span class="tabela-label">Sócio</span>
+                <span class="tabela-valor-dados" id="cartao-socio">-</span>
+            </div>
+            <div class="tabela-linha">
+                <span class="tabela-label">Valor</span>
+                <span class="tabela-valor-dados" id="cartao-valor" style="font-weight: bold;">-</span>
+            </div>
+        </div>
+
+        <div class="cartoes-disponiveis-container" style="width: 85%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+            <label style="font-size: 12px; font-weight: bold; color: #555;">SELECIONE O CARTÃO:</label>
+            
+            <div class="cartao-item-selecionavel ativo" id="cartao-padrao">
+                <i class="fa-solid fa-credit-card" style="font-size: 20px; color: #2b364c;"></i>
+                <div style="flex: 1; font-size: 14px;">
+                    <strong>Visa Final 4321</strong><br>
+                    <span style="font-size: 12px; color: #777;">Carlos S. Silva</span>
+                </div>
+                <i class="fa-solid fa-circle-check icone-check" style="color: #2b364c;"></i>
+            </div>
+        </div>
+
+        <button id="btn-adicionar-cartao" class="btn-nao-socio-coral" style="width: 85%; padding: 12px; font-size: 15px; font-weight: bold; margin-top: 5px;">
+            ADICIONAR CARTÃO
+        </button>
+
+        <button id="btn-concluir-cartao" class="btn-entrar-verde" style="width: 85%; margin-top: 25px; padding: 15px; font-size: 16px;">
+            CONCLUIR PAGAMENTO
+        </button>
+
+    </main>
+
+    <script src="./js/cartao.js"></script>
+</body>
+</html>

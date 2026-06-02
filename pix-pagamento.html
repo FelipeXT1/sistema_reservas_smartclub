@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento PIX - Clube CCS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <button class="menu-btn" onclick="window.location.href='tela-pagamento.html'" aria-label="Voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="logo-title" id="nome-espaco-pix">PIX</h1>
+    </header>
+
+    <main class="content-container" style="align-items: center; gap: 15px; padding-top: 15px;">
+        
+        <div class="tabela-resumo-container">
+            <div class="tabela-linha">
+                <span class="tabela-label">Espaço</span>
+                <span class="tabela-valor-dados" id="resumo-espaco">-</span>
+            </div>
+            <div class="tabela-linha">
+                <span class="tabela-label">Data</span>
+                <span class="tabela-valor-dados" id="resumo-data">-</span>
+            </div>
+            <div class="tabela-linha">
+                <span class="tabela-label">Locatário</span>
+                <span class="tabela-valor-dados" id="resumo-socio">-</span>
+            </div>
+            <div class="tabela-linha">
+                <span class="tabela-label">Valor</span>
+                <span class="tabela-valor-dados" id="resumo-valor" style="font-weight: bold;">-</span>
+            </div>
+        </div>
+
+        <div class="instrucoes-pix-box">
+            <p>1. Copie o código PIX abaixo.</p>
+            <p>2. Abra o app do seu banco e escolha a opção PIX Copia e Cola.</p>
+            <p>3. Cole o código e finalize o pagamento.</p>
+        </div>
+
+        <div style="background: #f4f4f4; padding: 10px; border-radius: 15px; border: 2px dashed #a6a6a6;">
+            <i class="fa-solid fa-qrcode" style="font-size: 80px; color: #2b364c;"></i>
+        </div>
+
+        <div style="width: 85%; display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 12px; font-weight: bold; color: #555;">CÓDIGO PIX COPIA E COLA:</label>
+            <div style="display: flex; gap: 10px; width: 100%;">
+                <input type="text" id="codigo-pix-input" readonly value="00020101021126580014br.gov.bcb.pix0136ccs-clube-campo-pagamentos-reserva1234" 
+                       style="background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 10px; padding: 12px; font-size: 12px; color: #333; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                <button id="btn-copiar-pix" style="background-color: #2b364c; color: white; border: none; border-radius: 10px; padding: 0 15px; cursor: pointer;">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <button onclick="window.location.href='index.html'" class="btn-entrar-verde" style="width: 85%; margin-top: 10px; padding: 15px; font-size: 16px;">
+            VOLTAR PARA O INÍCIO
+        </button>
+
+    </main>
+
+    <script src="./js/pix.js"></script>
+</body>
+</html>

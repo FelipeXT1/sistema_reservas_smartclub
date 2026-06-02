@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Cartão - Clube CCS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <button class="menu-btn" onclick="window.location.href='cartao-pagamento.html'" aria-label="Voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="logo-title">CARTÃO</h1>
+    </header>
+
+    <main class="content-container" style="gap: 25px; padding-top: 15px; align-items: center;">
+        
+        <div class="cartao-mockup-visual">
+            <div class="cartao-topo-icons">
+                <i class="fa-solid fa-microchip icone-chip"></i>
+                <i class="fa-brands fa-cc-visa icone-bandeira"></i>
+            </div>
+            <div class="cartao-numero-display" id="preview-numero">•••• •••• •••• ••••</div>
+            <div class="cartao-rodape-info">
+                <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 9px; opacity: 0.7;">TITULAR</span>
+                    <span id="preview-nome" style="font-size: 14px; text-transform: uppercase; font-weight: bold; letter-spacing: 1px;">NOME DO SÓCIO</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                    <span style="font-size: 9px; opacity: 0.7;">VALIDADE</span>
+                    <span id="preview-validade" style="font-size: 14px; font-weight: bold;">MM/AA</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-cartao-container-moderno">
+            
+            <div class="campo-cartao-moderno">
+                <label class="label-cartao-moderno">NÚMERO DO CARTÃO</label>
+                <div class="wrapper-input-moderno">
+                    <i class="fa-solid fa-credit-card icone-input-interno"></i>
+                    <input type="text" id="novo-num-cartao" placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+            </div>
+
+            <div class="campo-cartao-moderno">
+                <label class="label-cartao-moderno">NOME DO TITULAR</label>
+                <div class="wrapper-input-moderno">
+                    <i class="fa-solid fa-user icone-input-interno"></i>
+                    <input type="text" id="novo-nome-cartao" placeholder="Como escrito no cartão">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; width: 100%;">
+                <div class="campo-cartao-moderno" style="flex: 1;">
+                    <label class="label-cartao-moderno">VALIDADE</label>
+                    <div class="wrapper-input-moderno">
+                        <i class="fa-solid fa-calendar icone-input-interno"></i>
+                        <input type="text" id="novo-validade-cartao" placeholder="MM/AA" maxlength="5">
+                    </div>
+                </div>
+                <div class="campo-cartao-moderno" style="flex: 1;">
+                    <label class="label-cartao-moderno">CVV</label>
+                    <div class="wrapper-input-moderno">
+                        <i class="fa-solid fa-lock icone-input-interno"></i>
+                        <input type="text" id="novo-cvv-cartao" placeholder="123" maxlength="4">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button id="btn-salvar-novo-cartao" class="btn-entrar-verde" style="width: 85%; margin-top: 10px; padding: 15px; font-size: 16px;">
+            SALVAR
+        </button>
+
+    </main>
+
+    <script src="./js/cadastro-cartao.js"></script>
+</body>
+</html>

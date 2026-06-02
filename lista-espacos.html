@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecione o Espaço - Clube CCS</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="main-header header-circulos" style="justify-content: flex-start; padding-left: 20px; gap: 15px;">
+    <!-- Adicione o botão aqui antes do título -->
+    <button class="menu-btn" id="btn-menu">☰</button>
+    <h1 id="titulo-lista" style="margin: 0;">Dia Selecionado</h1>
+</header>
+    <!-- Menu Suspenso Lateral/Dropdown -->
+<nav id="menu-suspenso" class="dropdown-menu">
+    <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> Início / Categorias</a></li>
+        <li><a href="lista-espacos.html"><i class="fas fa-list"></i> Lista de Espaços</a></li>
+        <li><a href="detalhes-espaco.html"><i class="fas fa-calendar-alt"></i> Detalhes e Reserva</a></li>
+        <li class="menu-divisor"></li>
+        <li><a href="#" onclick="alert('Minhas Reservas em Breve!')"><i class="fas fa-bookmark"></i> Minhas Reservas</a></li>
+        
+        <li><a href="#" id="btn-sair-sistema" style="color: #ff5a5a;"><i class="fas fa-sign-out-alt"></i> Sair da Conta</a></li>
+    </ul>
+</nav>
+
+    <main class="content-container">
+        <div class="data-selecionada-box">
+            Dia Selecionado: 16 de Janeiro
+        </div>
+
+        <ul id="lista-opcoes" class="lista-itens-render"></ul>
+    </main>
+
+    <script src="./js/lista.js"></script>
+</body>
+</html>

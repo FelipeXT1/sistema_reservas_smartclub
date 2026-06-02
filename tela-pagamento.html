@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - Clube CCS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <button class="menu-btn" onclick="window.location.href='regras-pagamento.html'" aria-label="Voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="logo-title" id="nome-espaco-pagamento">PAGAMENTO</h1>
+    </header>
+
+    <main class="content-container" style="align-items: center; justify-content: center; min-height: 55vh; gap: 25px;">
+        
+        <button class="btn-pagamento-custom" id="opcao-pix">
+            <i class="fa-brands fa-pix icone-pagamento"></i>
+            <span>PIX</span>
+        </button>
+
+        <button class="btn-pagamento-custom" id="opcao-cartao">
+            <i class="fa-solid fa-credit-card icone-pagamento"></i>
+            <span>CARTÃO</span>
+        </button>
+
+        <div class="caixa-valor-total">
+            <span class="label-valor">VALOR</span>
+            <span id="valor-reserva" class="montante-valor">R$ 0,00</span>
+        </div>
+
+    </main>
+
+    <script src="./js/pagamento.js"></script>
+</body>
+</html>
